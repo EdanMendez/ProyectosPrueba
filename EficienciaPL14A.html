@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IngProject</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="Images/iconR.png">
+    <link rel="stylesheet" href="Css/Style.css">
+</head>
+<body>
+    <header>
+        <div class="content">
+            <div class="menu container">
+                <a href="Inicio.html" class="logo">
+                    <img src="Images/Logo Celeritas - Negro.png" width="180px" height="50px" alt="Logo">
+                </a>
+                <input type="checkbox" id="menu" />
+                <label for="menu">
+                    <img src="Images/menu.png" class="menu-icono" alt="menú">
+                </label>
+                <nav class="navbar">
+                    <ul>
+                        <li><a href="Inicio.html">Inicio</a></li>
+                        <li>
+                            <a href="#">Eficiencia de Plantas</a>
+                            <ul>
+                                <li><a href="EficienciaPL2.html">Planta 2</a></li>
+                                <li><a href="EficienciaPL3.html">Planta 3</a></li>
+                                <li><a href="EficienciaPL7.html">Planta 7</a></li>
+                                <li><a href="EficienciaPL14A.html">Planta 14A</a></li>
+                                <li><a href="EficienciaPL14B.html">Planta 14B</a></li>
+                                <li><a href="EficienciaPRV.html">Providence</a></li>
+                                <li><a href="EficienciasPrepaT_A.html">Preparación de bolsa Turno A</a></li>
+                                <li><a href="EficienciasPrepaT_B.html">Preparación de bolsa Turno B</a></li>
+                                <li><a href="Serigrafia.html">Serigrafía</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#">Reportes de Marcaciones</a>
+                            <ul>
+                                <li><a href="MarcasGeneral.html">Reporte General</a></li>
+                                <li><a href="MarcasPL2.html">Marcaciones Planta 2</a></li>
+                                <li><a href="MarcasPL3.html">Marcaciones Planta 3</a></li>
+                                <li><a href="MarcasPL14A.html">Marcaciones Planta 14A</a></li>
+                                <li><a href="MarcasPL14B.html">Marcaciones Planta 14B</a></li>
+                                <li><a href="MarcasPRV.html">Marcaciones Providence</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#">Indicadores de Ingeniería</a>
+                            <ul>
+                                <li><a href="IndicadorMapeos.html">Indicador de Mapeos</a></li>
+                                <li><a href="IndicadorIrregulares.html">Indicador de Recuperación de Irregulares</a></li>
+                                <li><a href="Censo.html">Censo</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+                 <!-- Reloj -->
+                 <div id="clock"></div>
+            </div>
+        </div>
+    </header>
+    <section>
+        <div class="iframe">
+            <iframe class="powerBi" id="b1ac1228-3647-4bb3-aa26-45e426a069bc" src="https://app.powerbi.com/view?r=eyJrIjoiNjNmZTJjY2ItODcwOC00YjljLTk5MGUtMDNlMTcwZjg4OGVjIiwidCI6IjAxZGU3MTI4LWY0NGYtNGQwNC1iMzAwLTZhMTk5ODg5ZjMyZCIsImMiOjF9" frameborder="0" allowFullScreen="true"></iframe>
+            <button id="toggleButton">
+                <img id="logoActivate" src="Images/Play.png" width="30px" alt="Activar">
+                <img id="logoDesactivate" src="Images/pause.png" width="30px" alt="Desactivar" style="display:none;">
+            </button>
+            <script>
+                // Lista de URLs y duraciones para los informes de Power BI
+                var reportPages = [
+                    {url: "https://app.powerbi.com/view?r=eyJrIjoiNjNmZTJjY2ItODcwOC00YjljLTk5MGUtMDNlMTcwZjg4OGVjIiwidCI6IjAxZGU3MTI4LWY0NGYtNGQwNC1iMzAwLTZhMTk5ODg5ZjMyZCIsImMiOjF9&pageName=ReportSection42ce8f760a5a37041420", duration: 64000},
+                    {url: "https://app.powerbi.com/view?r=eyJrIjoiNjNmZTJjY2ItODcwOC00YjljLTk5MGUtMDNlMTcwZjg4OGVjIiwidCI6IjAxZGU3MTI4LWY0NGYtNGQwNC1iMzAwLTZhMTk5ODg5ZjMyZCIsImMiOjF9&pageName=ReportSectionb7e8296d428980e905ac", duration: 154000},
+                    {url: "https://app.powerbi.com/view?r=eyJrIjoiNjNmZTJjY2ItODcwOC00YjljLTk5MGUtMDNlMTcwZjg4OGVjIiwidCI6IjAxZGU3MTI4LWY0NGYtNGQwNC1iMzAwLTZhMTk5ODg5ZjMyZCIsImMiOjF9&pageName=ReportSection0f701220dd2884ddaa48", duration: 229000}
+                ];
+
+                // URL de la página de destino para cada página actual
+                var nextPageURL = {
+                    "EficienciaPL14A.html": "MarcasPL14A.html",
+                    "MarcasPL14A.html": "EficienciaPL14A.html"
+                };
+
+                var currentIndex = 0;
+                var iframe = document.getElementById("b1ac1228-3647-4bb3-aa26-45e426a069bc");
+                var toggleButton = document.getElementById("toggleButton");
+                var timer;
+                var pageTransitionTimer;
+
+                function changePage() {
+                    currentIndex = (currentIndex + 1) % reportPages.length;
+                    iframe.src = reportPages[currentIndex].url;
+                    var duration = reportPages[currentIndex].duration;
+                    clearInterval(timer);
+                    timer = setInterval(changePage, duration);
+                }
+
+                function schedulePageTransition() {
+                    var currentTime = new Date();
+                    var nextTransitionTime = new Date(currentTime);
+                    // Set next transition time after 1 hour and 30 minutes
+                    nextTransitionTime.setMinutes(currentTime.getMinutes() + 60);
+                    var timeUntilNextTransition = nextTransitionTime - currentTime;
+                    // Schedule the page transition after calculated time
+                    pageTransitionTimer = setTimeout(function() {
+                        var currentPage = window.location.pathname.split("/").pop();
+                        var nextPage = nextPageURL[currentPage];
+                        if (nextPage) {
+                            window.location.href = nextPage;
+                        }
+                    }, timeUntilNextTransition);
+                }
+
+                function cancelPageTransition() {
+                    clearTimeout(pageTransitionTimer);
+                }
+
+                function toggleAutoRefresh() {
+                    if (timer) {
+                        clearInterval(timer);
+                        cancelPageTransition();
+                        timer = null;
+                        pageTransitionTimer = null;
+                        localStorage.setItem('autoRefreshActive', 'false');
+                        document.getElementById("logoActivate").style.display = "block";
+                        document.getElementById("logoDesactivate").style.display = "none";
+                    } else {
+                        var duration = reportPages[currentIndex].duration;
+                        timer = setInterval(changePage, duration);
+                        schedulePageTransition();
+                        localStorage.setItem('autoRefreshActive', 'true');
+                        document.getElementById("logoActivate").style.display = "none";
+                        document.getElementById("logoDesactivate").style.display = "block";
+                    }
+                }
+
+                toggleButton.addEventListener("click", toggleAutoRefresh);
+
+                window.onload = function() {
+                    if (localStorage.getItem('autoRefreshActive') === 'true') {
+                        var duration = reportPages[currentIndex].duration;
+                        timer = setInterval(changePage, duration);
+                        schedulePageTransition();
+                        document.getElementById("logoActivate").style.display = "none";
+                        document.getElementById("logoDesactivate").style.display = "block";
+                    } else {
+                        document.getElementById("logoActivate").style.display = "block";
+                        document.getElementById("logoDesactivate").style.display = "none";
+                    }
+                }
+                 // Función para actualizar el reloj
+                 function updateClock() {
+                    const now = new Date();
+                    let hours = now.getHours();
+                    const minutes = now.getMinutes().toString().padStart(2, '0');
+                    const seconds = now.getSeconds().toString().padStart(2, '0');
+                    const ampm = hours >= 12 ? 'PM' : 'AM';
+                    hours = hours % 12;
+                    hours = hours ? hours : 12; // El 0 debe ser 12
+                    const timeString = `${hours.toString().padStart(2, '0')}:${minutes}:${seconds} ${ampm}`;
+                    document.getElementById('clock').textContent = timeString;
+                }
+
+                setInterval(updateClock, 1000);
+                updateClock(); // Llama a la función inmediatamente para mostrar la hora sin esperar 1 segundo
+            </script>
+        </div>
+    </section>
+</body>
+</html>

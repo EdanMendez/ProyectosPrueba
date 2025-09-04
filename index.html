@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head> <!--muestra el encabezado de la pagina, nombre, icono y las conexiones necesarias como CSS-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IngProject</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="Images/iconR.png">
+    <link rel="stylesheet" href="Css/Style.css">
+</head>
+<body>
+    <header> <!--muestra el contenido de la parte superior de la página, en este caso el menú-->
+        <div class="content">
+    
+            <div class="menu container">
+                <a href="Inicio.html" class="logo">
+                    <img src="Images/Logo Celeritas - Negro.png" width="200px" height="50px" alt="Logo">
+                </a>
+                <input type="checkbox" id="menu" />
+                <label for="menu">
+                    <img src="Images/menu.png" class="menu-icono" alt="menú">
+                </label>
+                <nav class="navbar"> <!--Inicio del menú-->
+                    <ul>
+                        <li><a href="Inicio.html">Inicio</a></li>
+                        <li>
+                            <a href="#">Eficiencia de Plantas</a>
+                            <ul>
+                                <li><a href="EficienciaPL2.html">Planta 2</a></li>
+                                <li><a href="EficienciaPL3.html">Planta 3</a></li>
+                                <li><a href="EficienciaPL7.html">Planta 7</a></li>
+                                <li><a href="EficienciaPL14A.html">Planta 14A</a></li>
+                                <li><a href="EficienciaPL14B.html">Planta 14B</a></li>
+                                <li><a href="EficienciaPRV.html">Providence</a></li>
+                                <li><a href="EficienciasPrepaT_A.html">Preparación de bolsa Turno A</a></li>
+                                <li><a href="EficienciasPrepaT_B.html">Preparación de bolsa Turno B</a></li>
+                                <li><a href="Serigrafia.html">Serigrafía</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#">Reportes de Marcaciones</a>
+                            <ul>
+                                <li><a href="MarcasGeneral.html">Reporte General</a></li>
+                                <li><a href="MarcasPL2.html">Marcaciones Planta 2</a></li>
+                                <li><a href="MarcasPL3.html">Marcaciones Planta 3</a></li>
+                                <li><a href="MarcasPL14A.html">Marcaciones Planta 14A</a></li>
+                                <li><a href="MarcasPL14B.html">Marcaciones Planta 14B</a></li>
+                                <li><a href="MarcasPRV.html">Marcaciones Providence</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#">Indicadores de Ingeniería</a>
+                            <ul>
+                                <li><a href="IndicadorMapeos.html">Indicador de Mapeos</a></li>
+                                <li><a href="IndicadorIrregulares.html">Indicador de Recuperación de Irregulares</a></li>
+                                <li><a href="Censo.html">Censo</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+                 <!-- Reloj -->
+                <div id="clock"></div>
+            </div>
+        </div>
+    </header>
+    <section> <!--muestra el contenido de la parte inferior de la página, en el caso del inicio es una imagen representativa-->
+        <div>
+            <img src="Images/Inicio.JPG" width="100%" height="100%" alt="Celeritas">
+        </div>
+        <script>
+            // Función para actualizar el reloj
+            function updateClock() {
+                    const now = new Date();
+                    let hours = now.getHours();
+                    const minutes = now.getMinutes().toString().padStart(2, '0');
+                    const seconds = now.getSeconds().toString().padStart(2, '0');
+                    const ampm = hours >= 12 ? 'PM' : 'AM';
+                    hours = hours % 12;
+                    hours = hours ? hours : 12; // El 0 debe ser 12
+                    const timeString = `${hours.toString().padStart(2, '0')}:${minutes}:${seconds} ${ampm}`;
+                    document.getElementById('clock').textContent = timeString;
+                }
+
+                setInterval(updateClock, 1000);
+                updateClock(); // Llama a la función inmediatamente para mostrar la hora sin esperar 1 segundo
+        </script>
+    </section>
+
+</body>
+</html>
